@@ -65,6 +65,8 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - uses: docker/build-push-action@v7.4.0
+        env:
+          DOCKER_BUILD_SUMMARY: 'false'
         with:
           context: ${{ matrix.context }}
           push: true
